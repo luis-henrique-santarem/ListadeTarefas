@@ -1,11 +1,15 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { View, StyleSheet } from 'react-native';
+import BotaoAtualizacao from './Components/BotaoAtualizacao';
+import TarefasList from './Components/TarefasList';
 
 export default function App() {
+  const [ativo, setAtivo] = useState(true);
+
   return (
     <View style={styles.container}>
-      <Text>Trabalho Luis e Leandra</Text>
-      <StatusBar style="auto" />
+      <BotaoAtualizacao ativo={ativo} setAtivo={setAtivo} />
+      <TarefasList ativo={ativo} />
     </View>
   );
 }
@@ -13,8 +17,8 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#ECEFF1',
+    paddingHorizontal: 15,
+    paddingTop: 50,
   },
 });
